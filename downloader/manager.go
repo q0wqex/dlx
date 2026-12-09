@@ -279,11 +279,17 @@ func (m *JobManager) findDownloadedFile(dir, requestedFormat string) (filePath s
 	rawName := bestEntry.Name()
 	ext := filepath.Ext(rawName)
 	fallback := "video.mp4"
+	defaultExt := ext
 	if strings.ToLower(requestedFormat) == "mp3" {
 		fallback = "audio.mp3"
+		if defaultExt == "" {
+			defaultExt = ".mp3"
+		}
+	} else if defaultExt == "" {
+		defaultExt = ".mp4"
 	}
 
-	clean := m.SanitizeFilename(strings.TrimSuffix(rawName, ext), ext, fallback)
+	clean := m.SanitizeFilename(strings.TrimSuffix(rawName, ext), defaultExt, fallback)
 	return filepath.Join(dir, rawName), clean, bestSize, nil
 }
 

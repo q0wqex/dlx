@@ -49,11 +49,10 @@ func SanitizeFilename(rawName, defaultExt, fallbackName string) string {
 	}
 
 	// Ensure extension
-	ext := filepath.Ext(name)
-	if ext == "" {
-		if !strings.HasPrefix(defaultExt, ".") && defaultExt != "" {
-			defaultExt = "." + defaultExt
-		}
+	if defaultExt != "" && !strings.HasPrefix(defaultExt, ".") {
+		defaultExt = "." + defaultExt
+	}
+	if defaultExt != "" && !strings.EqualFold(filepath.Ext(name), defaultExt) {
 		name = name + defaultExt
 	}
 

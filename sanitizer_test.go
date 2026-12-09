@@ -47,6 +47,27 @@ func TestSanitizeFilename(t *testing.T) {
 			fallback: "video.mp4",
 			want:     "video.mp4",
 		},
+		{
+			name:     "Title containing dots",
+			input:    "Mr. Beast — Part 1.2 (v2.0)",
+			ext:      ".mp4",
+			fallback: "video.mp4",
+			want:     "Mr. Beast — Part 1.2 (v2.0).mp4",
+		},
+		{
+			name:     "Title with dot and space",
+			input:    "1. Introduction to Go",
+			ext:      ".mp4",
+			fallback: "video.mp4",
+			want:     "1. Introduction to Go.mp4",
+		},
+		{
+			name:     "Title already ending with target extension",
+			input:    "My Video.mp4",
+			ext:      ".mp4",
+			fallback: "video.mp4",
+			want:     "My Video.mp4",
+		},
 	}
 
 	for _, tt := range tests {
